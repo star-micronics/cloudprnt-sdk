@@ -21,7 +21,6 @@ Node.js、Perl、Lua など）から利用できます。
 ASP.NET / ASP.NET Core でサーバーを実装する場合は、cputil を呼び出すのではなく
 NuGet パッケージを直接参照してください。
 
-cputil は、.NET 8.0 を用いて実装しております。
 対応プラットフォームおよび対象プリンタは [2. 適用](#2-適用) を参照ください。
 
 詳細な説明は、Star CloudPRNT プロトコルガイドを参照ください。
@@ -29,22 +28,16 @@ cputil は、.NET 8.0 を用いて実装しております。
 
 ## 2. 適用
 
-本ソフトウェアは現在、.NET 8.0 によってサポートされる以下のプラットフォームに対応しています。
+本ソフトウェアは現在、以下のプラットフォームに対応しています。
 
 - Windows x64
 - Linux x64
 - Apple macOS x64 / arm64
 
-また、下記の CloudPRNT クライアント対応プリンタを対象としています。
+cputil は、.NET 10 を用いて実装しております。
 
-- mC-Print2
-- mC-Print3
-- mC-Label2
-- mC-Label3
-- TSP100IV / TSP100IV SK
-
-CloudPRNT についての詳細は、Star CloudPRNT プロトコルガイドを参照ください。
-(https://star-m.jp/products/s_print/sdk/StarCloudPRNT/manual/ja/index.html)
+対象の CloudPRNT クライアント対応プリンタは、Star CloudPRNT プロトコルガイドの「対応プリンター」を参照ください。
+(https://star-m.jp/products/s_print/sdk/StarCloudPRNT/manual/ja/index.html#compatiblePrinters)
 
 ## 3. 使用方法
 
@@ -53,15 +46,23 @@ Star CloudPRNT プロトコルガイド - CPUtil ページを参照してくだ�
 
 ## 4. 制限事項
 
-特筆事項なし
+1. 画像の変換には、cputil と同じフォルダーにある SkiaSharp のネイティブライブラリ
+   （Windows: `libSkiaSharp.dll` / Linux: `libSkiaSharp.so` / macOS: `libSkiaSharp.dylib`）が必要です。
+   cputil を別の場所へ移動またはコピーする場合は、このファイルも同じフォルダーに置いてください。
+   同じフォルダーに無い場合、画像を変換できません
+   （Star ドキュメントマークアップに含まれる画像は、印刷されません）。
 
 ## 5. OSSライセンス情報
 
 cputil パッケージは以下の OSS ライセンスを含むライブラリを使用しております。
 
 - .NET core (MIT License) : https://github.com/dotnet/core/blob/master/LICENSE.TXT
-- SixLabors.ImageSharp (Apache License) : http://www.apache.org/licenses/LICENSE-2.0
+- SkiaSharp (MIT License) : https://github.com/mono/SkiaSharp/blob/main/LICENSE.md
 - Newtonsoft.Json (MIT License) : https://github.com/JamesNK/Newtonsoft.Json/blob/master/LICENSE.md
+- FSharp.Core (MIT License) : https://github.com/dotnet/fsharp/blob/main/License.txt
+
+SkiaSharp のネイティブライブラリ (libSkiaSharp) は、サードパーティのソフトウェアを含んでおります。
+それらの著作権表示およびライセンスは、cputil パッケージに同梱の SkiaSharp_THIRD-PARTY-NOTICES.txt をご参照ください。
 
 ## 6. 著作権
 

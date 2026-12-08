@@ -21,7 +21,6 @@ Node.js, Perl, Lua, ...).
 Servers built on ASP.NET / ASP.NET Core should reference the NuGet packages directly
 instead of invoking cputil.
 
-cputil is implemented with .NET 8.0.
 Refer to [2. Scope](#2-scope) for the supported platforms and CloudPRNT client printers.
 
 Please refer to Star CloudPRNT Protocol Guide for details.
@@ -29,28 +28,17 @@ Please refer to Star CloudPRNT Protocol Guide for details.
 
 ## 2. Scope
 
-cputil can be used on any platform supported by .NET 8.0 including:
+cputil can be used on the following platforms:
 
 - Windows x64
 - Linux x64
 - Apple macOS x64 / arm64
 
-Works with these CloudPRNT client printers:
+cputil is implemented with .NET 10.
 
-- mC-Print2
-- mC-Print3
-- mC-Label2
-- mC-Label3
-- TSP100IV / TSP100IV SK
-- TSP650II with IFBD-HI01X
-- TSP700II with IFBD-HI01X
-- TSP800II with IFBD-HI01X
-- TSP650IISK with IFBD-HI01X (V1.9.0 or later)
-- SP700 with IFBD-HI02X
-
-Please refer to each CloudPRNT client printer for details.
-You can check the Star CloudPRNT Protocol Guide.
-(https://star-m.jp/products/s_print/sdk/StarCloudPRNT/manual/en/index.html)
+For the supported CloudPRNT client printers, refer to "Supported Printers" in the
+Star CloudPRNT Protocol Guide.
+(https://star-m.jp/products/s_print/sdk/StarCloudPRNT/manual/en/index.html#compatiblePrinters)
 
 ## 3. Usage
 
@@ -62,14 +50,23 @@ Refer to Star CloudPRNT Protocol Guide - CPUtil for details.
 1. Word wrapping / column command for starmarkup features with Unicode character are only
    supported by mC-Print2 / mC-Print3 / mC-Label2 / mC-Label3 / TSP100IV / TSP100IV SK /
    TSP650II.
+2. Image conversion requires the SkiaSharp native library located in the same folder as cputil
+   (Windows: `libSkiaSharp.dll` / Linux: `libSkiaSharp.so` / macOS: `libSkiaSharp.dylib`).
+   When moving or copying cputil to another location, place this file in the same folder as well.
+   If it is not in the same folder, images cannot be converted
+   (images contained in Star Document Markup are not printed).
 
 ## 5. OSS Licenses
 
 cputil package includes these libraries which is included OSS licenses.
 
 - .NET core (MIT License) : https://github.com/dotnet/core/blob/master/LICENSE.TXT
-- SixLabors.ImageSharp (Apache License) : http://www.apache.org/licenses/LICENSE-2.0
+- SkiaSharp (MIT License) : https://github.com/mono/SkiaSharp/blob/main/LICENSE.md
 - Newtonsoft.Json (MIT License) : https://github.com/JamesNK/Newtonsoft.Json/blob/master/LICENSE.md
+- FSharp.Core (MIT License) : https://github.com/dotnet/fsharp/blob/main/License.txt
+
+The native library of SkiaSharp (libSkiaSharp) incorporates third-party software.
+For their copyright notices and license terms, see SkiaSharp_THIRD-PARTY-NOTICES.txt in the cputil package.
 
 ## 6. Copyright
 
